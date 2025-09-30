@@ -26,14 +26,14 @@ steps:
           --image "$$IMAGE" \
           --region $_REGION \
           --service-account "erp-mis-loader@$PROJECT_ID.iam.gserviceaccount.com" \
-          --set-env-vars "SHEET_ID=${SHEET_ID},SHEET_TAB=${_SHEET_TAB},START_FROM=${_START_FROM}" \
+          --set-env-vars "SHEET_ID=${_SHEET_ID},SHEET_TAB=${_SHEET_TAB},START_FROM=${_START_FROM}" \
           --set-secrets "ERP_DB_HOST=ERP_DB_HOST:latest,ERP_DB_PORT=ERP_DB_PORT:latest,ERP_DB_NAME=ERP_DB_NAME:latest,ERP_DB_USER=ERP_DB_USER:latest,ERP_DB_PASS=ERP_DB_PASS:latest,ERP_DB_CA_PEM=ERP_DB_CA_PEM:latest" \
           --cpu 1 --memory 512Mi --max-retries 2 --task-timeout 900s \
         || gcloud run jobs create $_JOB \
           --image "$$IMAGE" \
           --region $_REGION \
           --service-account "erp-mis-loader@$PROJECT_ID.iam.gserviceaccount.com" \
-          --set-env-vars "SHEET_ID=${SHEET_ID},SHEET_TAB=${_SHEET_TAB},START_FROM=${_START_FROM}" \
+          --set-env-vars "SHEET_ID=${_SHEET_ID},SHEET_TAB=${_SHEET_TAB},START_FROM=${_START_FROM}" \
           --set-secrets "ERP_DB_HOST=ERP_DB_HOST:latest,ERP_DB_PORT=ERP_DB_PORT:latest,ERP_DB_NAME=ERP_DB_NAME:latest,ERP_DB_USER=ERP_DB_USER:latest,ERP_DB_PASS=ERP_DB_PASS:latest,ERP_DB_CA_PEM=ERP_DB_CA_PEM:latest" \
           --cpu 1 --memory 512Mi --max-retries 2 --task-timeout 900s
 
